@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoQuest: Digital Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>EcoQuest: Digital Edition</h1>
+    <p class="subtitle">Build stable, diverse ecosystems across six habitats. Manage events and score your stability.</p>
+  </header>
+
+  <main>
+    <section id="board">
+      <!-- Habitats grid -->
+      <div class="grid">
+        <!-- Filled by app.js -->
+      </div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="roundPanel">
+        <h2>Round</h2>
+        <div class="row">
+          <button id="prevRound" title="Back 1 round">◀</button>
+          <span id="roundLabel">1</span>
+          <button id="nextRound" title="Advance 1 round">▶</button>
+        </div>
+        <div class="row">
+          <button id="endRound" class="primary">End Round</button>
+          <button id="resetGame" class="danger">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel" id="eventPanel">
+        <h2>Event Deck</h2>
+        <button id="drawEvent" class="primary">Draw Event</button>
+        <div id="eventCurrent" class="card"></div>
+        <div id="eventDuration"></div>
+        <details>
+          <summary>View Discard Pile</summary>
+          <ul id="eventDiscard"></ul>
+        </details>
+      </section>
+
+      <section class="panel" id="organismPanel">
+        <h2>Organisms</h2>
+        <div class="row">
+          <button id="addOrganism" class="secondary">New Organism</button>
+          <label class="file">
+            <input type="file" id="importCsv" accept=".csv" />
+            <span>Import CSV</span>
+          </label>
+          <button id="exportCsv" class="secondary">Export CSV</button>
+        </div>
+        <div id="hand"></div>
+      </section>
+
+      <section class="panel" id="scorePanel">
+        <h2>Score</h2>
+        <div id="scoreValue">0</div>
+        <details>
+          <summary>Scoring Log</summary>
+          <ul id="scoreLog"></ul>
+        </details>
+      </section>
+
+      <section class="panel" id="helpPanel">
+        <h2>Help</h2>
+        <button id="howToPlay">How to Play</button>
+        <button id="showState">Debug: Show State</button>
+      </section>
+    </aside>
+  </main>
+
+  <dialog id="modal">
+    <article id="modalContent"></article>
+    <div class="modalActions">
+      <button id="modalClose" class="primary">Close</button>
+    </div>
+  </dialog>
+
+  <template id="habitatTemplate">
+    <section class="habitat">
+      <header>
+        <h3 class="habitatName"></h3>
+      </header>
+      <div class="tracks">
+        <div class="track" data-level="producer">
+          <h4>Producers</h4>
+          <div class="tokens"></div>
+        </div>
+        <div class="track" data-level="herbivore">
+          <h4>Herbivores</h4>
+          <div class="tokens"></div>
+        </div>
+        <div class="track" data-level="carnivore">
+          <h4>Carnivores</h4>
+          <div class="tokens"></div>
+        </div>
+        <div class="track" data-level="decomposer">
+          <h4>Decomposers</h4>
+          <div class="tokens"></div>
+        </div>
+      </div>
+      <footer class="habitatActions">
+        <button class="tokenAdd">+ Token</button>
+        <button class="tokenRemove">- Token</button>
+        <button class="addCard">Place Organism</button>
+      </footer>
+      <div class="placed"></div>
+    </section>
+  </template>
+
+  <template id="organismCardTemplate">
+    <div class="orgCard">
+      <header>
+        <input class="orgName" placeholder="Species name" />
+      </header>
+      <div class="row">
+        <label>
+          Level
+          <select class="orgLevel">
+            <option value="producer">Producer</option>
+            <option value="herbivore">Herbivore</option>
+            <option value="carnivore">Carnivore</option>
+            <option value="decomposer">Decomposer</option>
+          </select>
+        </label>
+        <label>
+          Preferred Habitat
+          <select class="orgHabitat">
+          </select>
+        </label>
+      </div>
+      <label>
+        Niche requirement
+        <input class="orgNiche" placeholder="e.g., needs water; mutualist present" />
+      </label>
+      <div class="row">
+        <button class="place">Place</button>
+        <button class="trash">Delete</button>
+      </div>
+      <div class="nicheRow">
+        <label><input type="checkbox" class="nicheMet" /> Niche met this round (+2)</label>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
